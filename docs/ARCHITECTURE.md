@@ -308,6 +308,7 @@ Dos reglas que salen de la documentación de Medusa y orientan el diseño: la mo
 | Sin pruebas de lector de pantalla ni de dispositivos físicos | Problemas que axe no detecta | Fase 6 |
 | El servidor de comercio no está construido | La arquitectura de producción no se ha ejercitado | Fases 1 a 5, cada una con criterios de salida |
 | WebKit no se ejecuta en el equipo de desarrollo (falta una biblioteca del sistema) | Un fallo de WebKit se vería solo en CI | CI ejecuta los tres navegadores |
+| Una navegación interrumpe una precarga de Next en WebKit | WebKit informa de forma intermitente «due to access control checks» para una dirección con `?_rsc=` | La prueba entre navegadores descarta solo ese mensaje; cualquier otro error de página sigue haciendo fallar la prueba |
 
 ## 12. Glosario
 

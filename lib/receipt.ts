@@ -1,0 +1,9 @@
+import {fromKey,money,variantName,type CustomProduct,type Locale} from './catalog';
+import type {Order} from './domain';
+/** Generates a local PDF from immutable order snapshots; no customer details or network. */
+export async function downloadReceipt(order:Order,locale:Locale,custom:readonly CustomProduct[]=[]){
+ const {jsPDF}=await import('jspdf');const pdf=new jsPDF();const t=(es:string,en:string)=>locale==='es'?es:en;
+ pdf.setTextColor(32,59,86);pdf.setFont('helvetica','bold');pdf.setFontSize(24);pdf.text('shelf current.',18,24);pdf.setFontSize(11);pdf.text(t('COMPROBANTE DE DEMOSTRACION','DEMONSTRATION RECEIPT'),18,38);pdf.setFont('helvetica','normal');pdf.setFontSize(10);pdf.text(`${t('Pedido','Order')}: ${order.id}`,18,48);pdf.text(`${t('Fecha','Date')}: ${new Date(order.at).toLocaleString(locale==='es'?'es-SV':'en-US')}`,18,54);let y=68;
+ for(const line of order.lines){const item=fromKey(line.key,custom);if(!item)continue;if(y>260){pdf.addPage();y=22}pdf.text(`${line.name??item.product.name} / ${variantName(item.variant,locale)} x ${line.quantity}`,18,y);pdf.text(money(line.cents*line.quantity),190,y,{align:'right'});y+=8}
+ y+=4;pdf.line(18,y,192,y);y+=9;pdf.text(t('Envio de ejemplo','Sample shipping'),18,y);pdf.text(money(order.shipping),190,y,{align:'right'});y+=8;if(order.discount){pdf.text(t('Descuento de demo','Demo discount'),18,y);pdf.text('-'+money(order.discount),190,y,{align:'right'});y+=8}if(order.tax){pdf.text(t('Impuesto de ejemplo','Sample tax'),18,y);pdf.text(money(order.tax),190,y,{align:'right'});y+=8}y+=2;pdf.setFont('helvetica','bold');pdf.text('TOTAL USD',18,y);pdf.text(money(order.total),190,y,{align:'right'});y+=16;pdf.setFont('helvetica','normal');pdf.text(t('Demostracion local. Sin pago, envio ni pedido real.','Local demonstration. No real payment, delivery or order.'),18,y);pdf.save(`shelf-current-demo-${order.id.slice(0,8)}.pdf`)
+}

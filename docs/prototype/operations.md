@@ -1,0 +1,5 @@
+# Operación local
+
+Node 24 y `npm ci`; desarrollo en loopback con `npm run dev` (4328). `npm run build` compila y `npm run start` sirve el resultado en 4329. Las pruebas usan `SHELF_ORIGIN` para escoger el servidor. No se requieren variables secretas. No hay integración, servidor de pagos ni publicación.
+
+La aplicación almacena solo datos ficticios en el origen local. «Reiniciar bolsa, existencias y pedidos» elimina la bolsa, stock y pedidos de ese origen después de confirmar; conserva los productos, colecciones y promociones creados y no elimina tableros, favoritos, perfil ni estados de demostración. El perfil y cada tablero pueden editarse localmente; limpiar los datos del sitio en el navegador elimina todos los datos de la demo. El almacenamiento puede ser borrado por el navegador; no es privado, compartido ni confiable. Una implantación real requeriría autorización separada y cálculos, pagos, stock, permisos, seguridad y pedidos transaccionales en servidor. Una operación de demostración no debe presentarse como una venta.

@@ -2,7 +2,7 @@
   "name": "shelf-current-demo",
   "version": "0.1.0",
   "description": "Prototipo de tienda de objetos para el hogar, en español e inglés, con catálogo, bolsa, pedido de prueba y panel de gestión en el navegador, y una arquitectura de producción diseñada sobre Medusa, PostgreSQL y Redis.",
-  "homepage": "https://oliverascencio.com/demos/shelf-current/",
+  "homepage": "https://oliverascencio.com/demos/shelf-current/es/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/javacachava/shelf-current.git"

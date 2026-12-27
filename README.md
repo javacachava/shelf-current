@@ -129,7 +129,7 @@ docs/                Arquitectura, hoja de ruta, ADR, especificación, QA, dise�
 
 ## Licencia y créditos
 
-El código no tiene licencia de reutilización por ahora; se publica para su revisión. DM Sans e Instrument Serif se distribuyen con licencia SIL OFL (los textos están en `public/assets/`); Next.js, React, Three.js y jsPDF, bajo licencias de código abierto detalladas en [docs/licenses.md](docs/licenses.md).
+El código y los textos propios se publican bajo licencia MIT (véase [LICENSE](LICENSE)). DM Sans e Instrument Serif se distribuyen con licencia SIL OFL (los textos están en `public/assets/`); Next.js, React, Three.js y jsPDF, bajo licencias de código abierto detalladas en [docs/licenses.md](docs/licenses.md).
 
 Las fotografías son referencias de Pexels, con autoría y enlace en [docs/licenses.md](docs/licenses.md) y en la página de créditos de la tienda. Se usan como referencia visual y no representan artículos en venta. Los términos de la licencia de Pexels no se volvieron a verificar al preparar este repositorio; léalos en [pexels.com/license](https://www.pexels.com/license/) antes de reutilizar las imágenes.
 
